@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { background-color: black; color: #00FF00; font-family: 'Courier New', Courier, monospace; margin: 0; padding: 10px; overflow: hidden; height: 100vh; }
+        #output { font-size: 16px; line-height: 1.2; }
+        #matrix { font-size: 12px; line-height: 1; word-wrap: break-word; color: #00FF00; }
+        #end-msg { display: none; text-align: center; font-size: 25px; margin-top: 15%; color: white; }
+    </style>
+</head>
+<body>
+    <div id="output"></div>
+    <div id="matrix"></div>
+    <div id="end-msg">SYSTEM BREACHED. SHUTTING DOWN...<br>تم اختراق النظام. جاري الإغلاق...</div>
+
+    <script>
+        const output = document.getElementById('output');
+        const matrixDiv = document.getElementById('matrix');
+        const endMsg = document.getElementById('end-msg');
+        
+        const lines = [
+            "INITIALIZING...<br>جاري تهيئة النظام...",
+            "ACCESSING ROOT...<br>جاري الوصول إلى الجذر...",
+            "BYPASSING FIREWALL...<br>جاري تجاوز جدار الحماية...",
+            "WELCOME TO OMEGA.<br>أهلاً بك في أوميغا."
+        ];
+        
+        let i = 0;
+        function showLines() {
+            if (i < lines.length) {
+                output.innerHTML += "<p>> " + lines[i] + "</p>";
+                i++;
+                setTimeout(showLines, 200); 
+            } else {
+                startMatrix();
+            }
+        }
+
+        function startMatrix() {
+            const matrixInterval = setInterval(() => {
+                let randomLine = "";
+                for(let j = 0; j < 120; j++) {
+                    randomLine += Math.floor(Math.random() * 9);
+                }
+                matrixDiv.innerHTML += randomLine + "<br>";
+            }, 10); 
+
+            setTimeout(() => {
+                clearInterval(matrixInterval);
+                matrixDiv.style.display = "none";
+                output.style.display = "none";
+                endMsg.style.display = "block";
+                setTimeout(() => { window.location.href = "about:blank"; }, 1000);
+            }, 3000); 
+        }
+
+        showLines();
+    </script>
+</body>
+</html>
